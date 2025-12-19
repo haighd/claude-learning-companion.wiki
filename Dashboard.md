@@ -22,6 +22,7 @@ Open http://localhost:3001
 | **Runs** | Agent execution history, retry failed runs |
 | **Timeline** | Event-by-event history with playback |
 | **Sessions** | Browse Claude Code session history - search, filter, expand conversations |
+| **Workflows** | Kanban board for task management |
 | **Query** | Natural language search |
 
 ## Sessions Tab
@@ -43,6 +44,49 @@ The Sessions tab lets you browse your Claude Code session history without consum
 - `GET /api/sessions/{id}` - Load full session content
 - `GET /api/projects` - List projects with session counts
 - `GET /api/sessions/stats` - Session statistics
+
+## Workflows Tab (Kanban)
+
+The Workflows tab provides a visual Kanban board for task management:
+
+**Columns:**
+- **Pending** - Tasks waiting to be started
+- **In Progress** - Currently active tasks
+- **Review** - Tasks awaiting review
+- **Done** - Completed tasks
+
+**Features:**
+- **Drag & Drop** - Move tasks between columns
+- **Create Tasks** - Add new tasks with title, description, priority
+- **Priority Levels** - Set task importance (high/medium/low)
+- **Tags** - Categorize tasks with custom tags
+- **Link to Learnings** - Connect tasks to related heuristics
+
+**API Endpoints:**
+- `GET /api/kanban/tasks` - Get all tasks grouped by status
+- `POST /api/kanban/tasks` - Create new task
+- `PATCH /api/kanban/tasks/{id}` - Update task
+- `PATCH /api/kanban/tasks/{id}/status` - Move task to different column
+- `DELETE /api/kanban/tasks/{id}` - Delete task
+
+## Graph API
+
+The Graph API provides endpoints for knowledge graph visualization:
+
+- `GET /api/graph/stats` - Node/edge counts by type
+- `GET /api/graph/knowledge-graph` - Full graph data for visualization
+- `GET /api/graph/related/{id}` - Heuristics related to a given one
+- `GET /api/graph/conflicts` - Pairs of conflicting heuristics
+- `GET /api/graph/domain/{domain}` - Heuristics by domain
+- `GET /api/graph/health` - Connection status
+
+**Graph Database:** Uses FalkorDB when available, falls back to SQLite.
+
+To enable FalkorDB:
+```bash
+cd ~/.claude/clc && docker compose up -d
+pip install redis
+```
 
 ## Stats Bar
 

@@ -8,8 +8,10 @@ Welcome to the CLC documentation. This wiki contains detailed guides for all fea
 |------|-------------|
 | [Installation](Installation) | Prerequisites, install options, troubleshooting |
 | [Configuration](Configuration) | CLAUDE.md, settings.json, hooks setup |
-| [Dashboard](Dashboard) | Visual monitoring, tabs, themes |
+| [Dashboard](Dashboard) | Visual monitoring, tabs, Kanban board, themes |
 | [Swarm](Swarm) | Multi-agent coordination, personas |
+| [Self-Healing](Self-Healing) | Automatic failure classification and fix spawning |
+| [Experiments](Experiments) | Git worktree isolation for safe testing |
 | [CLI Reference](CLI-Reference) | All query commands |
 | [Golden Rules](Golden-Rules) | Customizing constitutional principles |
 | [Migration](Migration) | Upgrading, team setup, rollback |
