@@ -80,6 +80,16 @@ Use the migration script to adopt this workflow in other repositories:
 
 See [CI/CD Workflow Portability Guide](https://github.com/haighd/claude-learning-companion/blob/main/docs/CICD_WORKFLOW_PORTABILITY.md) for detailed instructions.
 
+## Branch Protection Setup
+
+After your first `/run-ci` completes, configure branch protection:
+
+1. Go to **Settings → Rules → Rulesets** (or Branch protection rules)
+2. Add `CI Pipeline` as a required status check
+3. The status appears after the first CI run creates it
+
+**Why is this needed?** The `/run-ci` workflow uses `issue_comment` trigger which doesn't automatically create status checks. The workflow explicitly reports commit status using `github.rest.repos.createCommitStatus()` to enable branch protection integration.
+
 ## Bot Account Setup
 
 For auto-approval to work, you need a bot account:
@@ -126,6 +136,11 @@ const blockingLabels = ['do-not-merge', 'needs-discussion', 'blocked', 'wip'];
 - Verify Python 3.11+ available in CI
 - Check script has execute permission
 - Ensure `GITHUB_TOKEN` env var is set
+
+### `CI Pipeline` status not appearing in branch protection
+- Run `/run-ci` on any open PR first (status appears after first run)
+- Verify workflow has `statuses: write` permission
+- Check workflow logs for `Set pending commit status` step
 
 ## Related Documentation
 
