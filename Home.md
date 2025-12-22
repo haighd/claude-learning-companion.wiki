@@ -9,6 +9,7 @@ Welcome to the CLC documentation. This wiki contains detailed guides for all fea
 | [Installation](Installation) | Prerequisites, install options, troubleshooting |
 | [Configuration](Configuration) | CLAUDE.md, settings.json, hooks setup |
 | [Dashboard](Dashboard) | Visual monitoring, tabs, Kanban board, themes |
+| [CI/CD](CI-CD) | Dual AI reviewers, severity gating, auto-approval |
 | [Swarm](Swarm) | Multi-agent coordination, personas |
 | [Self-Healing](Self-Healing) | Automatic failure classification and fix spawning |
 | [Experiments](Experiments) | Git worktree isolation for safe testing |
